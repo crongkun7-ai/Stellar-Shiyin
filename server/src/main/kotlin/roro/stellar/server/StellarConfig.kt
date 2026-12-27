@@ -9,7 +9,8 @@ class StellarConfig {
     @SerializedName("packages")
     var packages: MutableMap<Int, PackageEntry> = mutableMapOf()
     @SerializedName("shizukuCompatEnabled")
-    var shizukuCompatEnabled: Boolean = true
+    // [shiyin slim] Shizuku compat layer disabled by default; Shiyin only serves itself
+    var shizukuCompatEnabled: Boolean = false
     @SerializedName("accessibilityAutoStart")
     var accessibilityAutoStart: Boolean = false
     @SerializedName("daemonEnabled")

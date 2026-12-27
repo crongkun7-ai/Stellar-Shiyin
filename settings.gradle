@@ -43,18 +43,12 @@ dependencyResolutionManagement {
             from(files('api/api.versions.toml'))
         }
 
-        managerLibs {
-            from(files('manager/manager.versions.toml'))
-        }
 
-        demoLibs {
-            from(files('api/demo/demo.versions.toml'))
-        }
     }
 }
 
 if (System.getenv("JITPACK") != "true") {
-    include ':manager'
+    // [shiyin slim] manager UI module removed from build; host sources kept under manager/ for reference
     include ':server'
 }
 def root = "api"
@@ -99,5 +93,4 @@ project(':shizuku-aidl').projectDir = file('shizuku/aidl')
 include ':shizuku-api'
 project(':shizuku-api').projectDir = file('shizuku/api')
 
-include ':demo'
-project(':demo').projectDir = file("$root${File.separator}demo")
+// [shiyin slim] demo module removed
