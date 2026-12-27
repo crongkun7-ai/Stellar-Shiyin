@@ -94,7 +94,8 @@ object PackageManagerCompat {
 
     private fun obtainPackageManagerService(): Any {
         val binder = ServiceManager.getService("package")
-        val stubClass = Class.forName($$"android.content.pm.IPackageManager$Stub")
+        // [shiyin] 改写多美元插值（Kotlin 2.2 特性），兼容拾音 Kotlin 2.0 编译 AAR
+        val stubClass = Class.forName("android.content.pm.IPackageManager\$Stub")
         return checkNotNull(
             stubClass.getDeclaredMethod("asInterface", IBinder::class.java).invoke(null, binder)
         )

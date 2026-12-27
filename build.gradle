@@ -23,3 +23,29 @@ ext {
     versionCode = 101000
     versionName = "1.1"
 }
+
+// [shiyin] AAR 供拾音工程（Kotlin 2.0/Java17）消费：元数据与字节码降到兼容版本
+subprojects {
+    tasks.configureEach { t ->
+        if (t.name.contains("Kotlin") && t.hasProperty("compilerOptions")) {
+            def co = t.compilerOptions
+            def kv = t.class.classLoader.loadClass("org.jetbrains.kotlin.gradle.dsl.KotlinVersion")
+            def jt = t.class.classLoader.loadClass("org.jetbrains.kotlin.gradle.dsl.JvmTarget")
+            co.languageVersion.set(Enum.valueOf(kv, "KOTLIN_2_0"))
+            co.apiVersion.set(Enum.valueOf(kv, "KOTLIN_2_0"))
+            co.jvmTarget.set(Enum.valueOf(jt, "JVM_17"))
+        }
+    }
+    afterEvaluate {
+        if (extensions.findByName("android") != null) {
+            android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+            android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+        }
+        tasks.configureEach { t ->
+            if (t.name.contains("JavaWithJavac")) {
+                t.sourceCompatibility = "17"
+                t.targetCompatibility = "17"
+            }
+        }
+    }
+}
